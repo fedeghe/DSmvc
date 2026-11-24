@@ -22,10 +22,10 @@ session_set_cookie_params(array(
 session_start();
 $REQUEST_URI = $_SERVER['REQUEST_URI'];
 $SERVER_NAME = $_SERVER['SERVER_NAME'];
+
 // defines
 include(realpath(dirname(__FILE__).'/../../config.php'));
 include('define.php');
-
 
 // lang set
 include('langset.php');
@@ -41,13 +41,13 @@ function microtime_float() {
     list($usec, $sec) = explode(" ", microtime());
     return ((float)$usec + (float)$sec);
 }
+
 // https://stackoverflow.com/questions/1162491/alternative-to-mysql-real-escape-string-without-connecting-to-db
 function mres($value){
     $search = array("\\",  "\x00", "\n",  "\r",  "'",  '"', "\x1a");
     $replace = array("\\\\","\\0","\\n", "\\r", "\'", '\"', "\\Z");
     return str_replace($search, $replace, $value);
 }
-
 
 /*   
  *  Deep clean for POST, GET, COOKIE, REQUEST
@@ -69,6 +69,7 @@ function deep_slashes($value) {
     }
     return $value;
 }
+
 /*
  * Deep clean for POST, GET, COOKIE, REQUEST: remove any parser marker
  * so user-supplied values can never become interpretable template markup

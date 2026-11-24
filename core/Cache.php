@@ -18,7 +18,6 @@ class Cache{
 	}
 
 	public static function check() {
-
 		$id = self::key();
 		if (self::valid($id)) {
 			echo self::get($id);
@@ -30,7 +29,6 @@ class Cache{
 	
 	// write data to cache file given an ID
 	public static function set($id, $data) {
-
 		$file = self::$cachedir . $id . self::$ext;
 		if (file_exists($file)) {
 			unlink($file);
@@ -50,7 +48,6 @@ class Cache{
 	
 	// read data from cache file given an ID
 	public static function get($id) {
-		
 		$file = glob(self::$cachedir . $id . self::$ext);
 		if (!count($file)) {
 			return false;

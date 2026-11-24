@@ -26,6 +26,7 @@ class index extends Controller{
     public function after_index(){
         // Response::send(__FILE__.' - method<br />');
     }
+    
     public function before_index(){
         // Response::send(__FILE__.' - method<br />');
     }
@@ -40,5 +41,4 @@ class index extends Controller{
         // Response::send(__FILE__.' - controller<br />');
     }
     
-
 }

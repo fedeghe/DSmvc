@@ -3,7 +3,9 @@
 defined('DSMVC') OR die('No direct access allowed!');
 
 class mydb extends db{ 
+
 	private $pars;
+	
 	public function __construct($location = false){
 		$loc = $location ? $location : DB;
 		switch ($loc) {
